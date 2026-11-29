@@ -2,7 +2,7 @@
 
 [Visit the website](https://nuttlejason.com)
 
-A lightweight, static portfolio showcasing work across art, engineering, fabrication, electronics, and interactive design. The website explores play as an interface: instead of a conventional navigation menu, seven tangram pieces assemble into recognizable silhouettes.
+This is the source for my portfolio website, where I share my work in art, engineering, and design. Instead of a traditional navigation menu, I use a tangram that rearranges itself into different shapes.
 
 ## Explore the site
 
