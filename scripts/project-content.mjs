@@ -66,9 +66,77 @@ export function parseProjects(source){
   }).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||Number(a.source_order||0)-Number(b.source_order||0)||a.slug.localeCompare(b.slug));
 }
 
-export async function loadProjects(){
-  return parseProjects(await readFile(path.join(root,'content/projects.md'),'utf8'));
+
+export function parseWebsite(source){
+  const lines=source.replace(/\r\n?/g,'\n').replace(/^\uFEFF/,'').split('\n');
+  const sections=Object.create(null);let section=null,fence=null;
+  function fenceLine(line){
+    const m=line.match(/^\s*(\x60{3,}|~{3,})/);
+    if(m){if(!fence)fence=m[1];else if(m[1][0]===fence[0]&&m[1].length>=fence.length)fence=null;}
+    return !!m;
+  }
+  for(const line of lines){
+    const fenced=fenceLine(line);
+    const heading=!fence&&!fenced&&line.match(/^## (Fonts|Palette|About|More links|Projects|Aesthetic|Project editing)$/);
+    if(heading&&section!=='Projects'){
+      section=heading[1];if(Object.hasOwn(sections,section))throw Error('Duplicate website section: '+section);sections[section]=[];
+    }else if(section)sections[section].push(line);
+  }
+  for(const name of ['Fonts','Palette','About','More links','Projects','Aesthetic'])if(!sections[name])throw Error('Missing website section: '+name);
+  function readTable(lines,header='| Setting | Value |'){
+    let i=lines.findIndex(l=>l.trim());
+    if(lines[i++]!==header||lines[i++]!=='| --- | --- |')throw Error('Invalid settings table: '+header);
+    const entries=[];
+    for(;i<lines.length&&lines[i].startsWith('|');i++){
+      const m=lines[i].match(/^\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|$/);
+      if(!m)throw Error('Invalid table row: '+lines[i]);
+      entries.push([m[1].trim(),m[2].trim()]);
+    }
+    return {entries,rest:lines.slice(i)};
+  }
+  function settings(name){
+    const result=Object.create(null);
+    for(const [key,value] of readTable(sections[name]).entries){
+      if(Object.hasOwn(result,key)||!/^[a-z][a-z0-9-]*$/.test(key))throw Error('Invalid or duplicate setting: '+key);
+      result[key]=value;
+    }
+    return result;
+  }
+  const fonts=settings('Fonts'),palette=settings('Palette');
+  for(const [k,v] of Object.entries(fonts))if(!/^[A-Za-z0-9 ,'\"-]+$/.test(v))throw Error('Invalid font stack: '+k);
+  for(const k of ['sans','mono'])if(!fonts[k])throw Error('Missing font stack: '+k);
+  for(const [k,v] of Object.entries(palette))if(!/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(v))throw Error('Invalid palette color: '+k);
+  for(const k of ["bg","ink","muted","line","cyan","white","row-line","row-number","photo-bg","video-bg","code-bg","card-stack-dark","card-stack-light","card-paper","card-shadow","solution-blue","card-border","workspace-line","disabled-ink","board-bg","board-dot","button-ink","button-hover","overlay"])if(!palette[k])throw Error('Missing palette color: '+k);
+  const links=readTable(sections['More links'],'| Label | URL |').entries.map(([label,url])=>{
+    if(!label||!/^https:\/\/[^\s<>"']+$/.test(url))throw Error('Invalid More link: '+label);
+    return {label,url};
+  });
+  const blocks=[];let current=null;fence=null;
+  for(const line of sections.Projects){
+    const fenced=fenceLine(line);
+    const heading=!fence&&!fenced&&line.match(/^### Project: ([a-z0-9-]+)$/);
+    if(heading){if(current)blocks.push(current);current={slug:heading[1],lines:[]};}
+    else if(current)current.lines.push(line);
+    else if(line.trim())throw Error('Expected project heading: '+line);
+  }
+  if(current)blocks.push(current);
+  const projects=parseProjects(blocks.map(({slug,lines})=>{
+    const {entries,rest}=readTable(lines);
+    if(entries[0]?.[0]!=='slug'||entries[0][1]!==slug)throw Error('Project slug row must match heading: '+slug);
+    return '---\n'+entries.map(([k,v])=>k+': '+v).join('\n')+'\n---\n'+rest.join('\n');
+  }).join('\n'));
+  const about=sections.About.join('\n').trim();
+  if(!/^#\s+.+/m.test(about))throw Error('About requires a page heading');
+  return {fonts,palette,links,about,projects,aesthetic:sections.Aesthetic.join('\n').trim()};
 }
+export async function loadWebsite(){
+  return parseWebsite(await readFile(path.join(root,'content/website.md'),'utf8'));
+}
+export function themeCSS({fonts,palette}){
+  return '/* Generated from content/website.md; do not edit. */\n:root{color-scheme:dark;'+Object.entries(palette).map(([k,v])=>'--'+k+':'+v+';').join('')+Object.entries(fonts).map(([k,v])=>'--font-'+k+':'+v+';').join('')+'}\n';
+}
+
+export async function loadProjects(){return (await loadWebsite()).projects;}
 export const isPublic=project=>!project.draft&&!project.hidden;
 export function mediaPath(project,url){
   const prefix=mediaPrefix+project.slug+'/';

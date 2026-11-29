@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script,runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
-import {loadProjects,isPublic,referencedMedia,mediaDir,publicMediaDir} from './project-content.mjs';
+import {loadWebsite,themeCSS,isPublic,referencedMedia,mediaDir,publicMediaDir} from './project-content.mjs';
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(path.join(dir,e.name)):path.join(dir,e.name)))).flat();}
 const files=await walk(root);let links=0,pages=0;
@@ -21,7 +21,9 @@ for(const file of files){
 }
 const index=await readFile(path.join(root,'projects/index.html'),'utf8');
 const tiles=[...index.matchAll(/<a class="project-row" data-tags="([^"]+)" data-featured="(true|false)" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-const allProjects=await loadProjects();
+const website=await loadWebsite();
+const allProjects=website.projects;
+assert.equal(await readFile(path.join(root,'theme.css'),'utf8'),themeCSS(website),'Theme must match master Markdown');
 const publicProjects=allProjects.filter(isPublic);
 assert.equal(tiles.length,publicProjects.length,'Every public project must have one tagged photo row');
 assert.deepEqual(tiles.map(tile=>tile[3]),publicProjects.map(project=>'/projects/'+project.slug+'/'),'Project listing must match the sorted public projects');
@@ -77,7 +79,8 @@ listeners.popstate();
 assert.equal(rows.filter(row=>!row.hidden).length,tiles.length,'Unknown filters fall back to all work');
 const about=await readFile(path.join(root,'about/index.html'),'utf8');
 assert(about.includes('id="about-tangram"')&&about.includes('src="/about.js?v=hold-1500"'));
-assert(about.includes('id="about-more-title"')&&about.includes('href="https://makerworld.com/en/@NuttleJason"'),'About must link to MakerWorld');
+assert(about.includes('id="about-more-title"'),'About must have More section');
+for(const {url} of website.links)assert(about.includes('href="'+url.replaceAll('&','&amp;')+'"'),'About must include configured link: '+url);
 assert(about.indexOf('class="about-more"')>about.indexOf('class="about-dance"'),'More links must follow the tangram animation');
 assert(!(await readFile(path.join(root,'app.js'),'utf8')).includes("label:'3D MODELS'"),'Homepage must not show the 3D models tile');
 console.log(`Checked ${pages} pages, ${tiles.length} tagged projects, JavaScript syntax, and ${links} local links.`);

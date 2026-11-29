@@ -1,6 +1,6 @@
 import {readFile,writeFile,mkdir,rm,copyFile} from 'node:fs/promises';
 import path from 'node:path';
-import {root,loadProjects,isPublic,mediaDir,publicMediaDir,referencedMedia,videoPoster} from './project-content.mjs';
+import {root,loadWebsite,themeCSS,isPublic,mediaDir,publicMediaDir,referencedMedia,videoPoster} from './project-content.mjs';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function safeURL(value){return /^(https?:\/\/|\/|\.\.?\/|#)/i.test(value)&&!value.startsWith('//')?escape(value):'#';}
 function inline(text){
@@ -35,7 +35,8 @@ async function markdown(body,project=null){
   flush();if(code!==null)out.push(`<pre><code>${escape(code.join('\n'))}</code></pre>`);
   return out.join('\n');
 }
-const allProjects=await loadProjects();
+const website=await loadWebsite();
+const allProjects=website.projects;
 const projects=allProjects.filter(isPublic);
 // Validate all public references before clearing previously generated output.
 const assets=(await Promise.all(projects.map(referencedMedia))).flat();
@@ -49,8 +50,15 @@ for(const asset of assets){
   await mkdir(path.dirname(target),{recursive:true});
   await copyFile(path.join(mediaDir,asset),target);
 }
+const themeColor=website.palette.bg;
+await writeFile(path.join(root,'dist/theme.css'),themeCSS(website));
+for(const file of ['dist/index.html','dist/tangram/index.html']){
+  const filename=path.join(root,file);
+  const html=await readFile(filename,'utf8');
+  await writeFile(filename,html.replace(/(<meta name="theme-color" content=")[^"]+(")/,(_match,start,end)=>start+themeColor+end));
+}
 function page(title,body,script=''){
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d1e1e"><title>${escape(title)} · NUTTLE, JASON</title><link rel="icon" href="/blue-diamond.png" type="image/png" sizes="32x32"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/projects.css"></head><body><header><a class="identity" href="/">NUTTLE, JASON</a></header>${body}${script}</body></html>\n`;
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="${themeColor}"><title>${escape(title)} · NUTTLE, JASON</title><link rel="icon" href="/blue-diamond.png" type="image/png" sizes="32x32"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/projects.css"></head><body><header><a class="identity" href="/">NUTTLE, JASON</a></header>${body}${script}</body></html>\n`;
 }
 // One rigid tangram tile per project, matching the approved photo-list study.
 const tilePoints=[
@@ -80,8 +88,9 @@ for(const project of projects){
   const tagsHTML=project.tags.map(tag=>`<a href="/projects/?type=${encodeURIComponent(tag)}">${escape(tag)}</a>`).join('');
   await writeFile(path.join(dir,'index.html'),page(project.title,`<main class="project-detail"><a class="back-link" href="/projects/">← Projects</a><article><h1>${escape(project.title)}</h1>${dateHTML}<nav class="project-tags" aria-label="Project types">${tagsHTML}</nav><div class="markdown-body">${body}</div></article></main>`));
 }
-const about=await readFile(path.join(root,'content/about.md'),'utf8');
+const about=website.about;
+const moreLinks=website.links.map(({label,url})=>`<a href="${safeURL(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span><span class="about-more-sr"> (opens in a new tab)</span></a>`).join('');
 const aboutTitle=about.match(/^#\s+(.+)$/m)?.[1]||'About';
 await mkdir(path.join(root,'dist/about'),{recursive:true});
-await writeFile(path.join(root,'dist/about/index.html'),page(aboutTitle,`<main class="project-detail about-page"><a class="back-link" href="/">← Home</a><article class="markdown-body">${await markdown(about)}</article><section class="about-dance" aria-label="Dancing tangram"><svg id="about-tangram" viewBox="0 0 720 320" aria-hidden="true"></svg><button id="pause-dance" type="button" hidden>Pause motion</button></section><section class="about-more" aria-labelledby="about-more-title"><h2 id="about-more-title">More</h2><nav aria-label="More links"><a href="https://makerworld.com/en/@NuttleJason" target="_blank" rel="noopener noreferrer">MakerWorld <span aria-hidden="true">↗</span><span class="about-more-sr"> (opens in a new tab)</span></a></nav></section></main>`,'<script src="/tangram-shapes.js?v=7848b23"></script><script src="/about.js?v=hold-1500"></script>'));
+await writeFile(path.join(root,'dist/about/index.html'),page(aboutTitle,`<main class="project-detail about-page"><a class="back-link" href="/">← Home</a><article class="markdown-body">${await markdown(about)}</article><section class="about-dance" aria-label="Dancing tangram"><svg id="about-tangram" viewBox="0 0 720 320" aria-hidden="true"></svg><button id="pause-dance" type="button" hidden>Pause motion</button></section><section class="about-more" aria-labelledby="about-more-title"><h2 id="about-more-title">More</h2><nav aria-label="More links">${moreLinks}</nav></section></main>`,'<script src="/tangram-shapes.js?v=7848b23"></script><script src="/about.js?v=hold-1500"></script>'));
 console.log(`Built About and ${projects.length} public project pages; omitted ${allProjects.length-projects.length} hidden or draft projects.`);
