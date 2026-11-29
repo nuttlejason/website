@@ -18,7 +18,7 @@ content. No installation is needed to run the build and checks.
 
 ## Move when ready
 
-1. Review the About wording and the tags in `content/projects/`. These tags
+1. Review the About wording and the tags in `content/projects.md`. These tags
    were assigned from the existing project descriptions and can be edited.
 2. Review the undated Dream Car entry and the ukulele's original ongoing-work
    description. Replace the 3D Models placeholder when downloads are ready.
@@ -39,9 +39,12 @@ Configuration reference: [Vercel project configuration](https://vercel.com/docs/
 
 ## Routine updates after the move
 
-Edit About or a project Markdown file, add any media under `dist/media/`, run
-`npm run build && npm run check`, and commit the changed source and generated
-pages. The connected hosting project can publish the GitHub change.
+Edit `content/about.md` or the master `content/projects.md`, add any original
+project media under `content/media/projects/<slug>/`, and run
+`npm run build && npm run check`. Commit the source changes; GitHub Pages
+automatically builds and deploys on pushes to main. Generated project pages
+and published media are not tracked. See the README for naming and visibility
+controls.
 
 Tags use a comma-separated `tags:` field. Supported types are Engineering, Art,
 Code, Fabrication, Interactive, and Experiment. A project may have multiple

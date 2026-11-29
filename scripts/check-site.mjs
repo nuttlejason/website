@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script,runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
+import {loadProjects,isPublic,referencedMedia,mediaDir,publicMediaDir} from './project-content.mjs';
 const root=fileURLToPath(new URL('../dist/',import.meta.url));
 async function walk(dir){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(path.join(dir,e.name)):path.join(dir,e.name)))).flat();}
 const files=await walk(root);let links=0,pages=0;
@@ -20,16 +21,22 @@ for(const file of files){
 }
 const index=await readFile(path.join(root,'projects/index.html'),'utf8');
 const tiles=[...index.matchAll(/<a class="project-row" data-tags="([^"]+)" data-featured="(true|false)" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-const markdownFiles=(await readdir(new URL('../content/projects/',import.meta.url))).filter(f=>f.endsWith('.md'));
-assert.equal(tiles.length,markdownFiles.length,'Every Markdown project must have one tagged photo row');
+const allProjects=await loadProjects();
+const publicProjects=allProjects.filter(isPublic);
+assert.equal(tiles.length,publicProjects.length,'Every public project must have one tagged photo row');
+assert.deepEqual(tiles.map(tile=>tile[3]),publicProjects.map(project=>'/projects/'+project.slug+'/'),'Project listing must match the sorted public projects');
 assert(index.includes('data-filter="All"'),'Missing reset filter');
 assert(index.includes('data-filter="Featured"'),'Missing Featured filter');
-const featuredSlugs=[];
-for(const file of markdownFiles){
-  const source=await readFile(new URL('../content/projects/'+file,import.meta.url),'utf8');
-  if(/^featured: true$/m.test(source))featuredSlugs.push(file.slice(0,-3));
+const featuredSlugs=publicProjects.filter(project=>project.featured).map(project=>project.slug);
+assert.deepEqual(tiles.filter(tile=>tile[2]==='true').map(tile=>tile[3].split('/')[2]).sort(),[...featuredSlugs].sort(),'Featured selections must match public project metadata');
+const projectDirs=(await readdir(path.join(root,'projects'),{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
+assert.deepEqual(projectDirs,publicProjects.map(project=>project.slug).sort(),'No stale, draft, or hidden project pages may be generated');
+const expectedMedia=(await Promise.all(publicProjects.map(referencedMedia))).flat().sort();
+const actualMedia=(await walk(publicMediaDir)).map(file=>path.relative(publicMediaDir,file)).sort();
+assert.deepEqual(actualMedia,expectedMedia,'Only explicitly referenced public project media, thumbnails, and video posters may be published');
+for(const file of actualMedia){
+  assert((await readFile(path.join(publicMediaDir,file))).equals(await readFile(path.join(mediaDir,file))), 'Media changed during build: '+file);
 }
-assert.deepEqual(tiles.filter(tile=>tile[2]==='true').map(tile=>tile[3].split('/')[2]).sort(),featuredSlugs.sort(),'Featured selections must match project metadata');
 for(const tile of tiles){
   assert.equal([...tile[4].matchAll(/<polygon /g)].length,1,'One tangram tile per project');
   assert.equal([...tile[4].matchAll(/class="project-thumb"/g)].length,1,'One photograph per current project');

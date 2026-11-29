@@ -4,8 +4,10 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-projects.mjs",
-    "check": "node scripts/check-site.mjs",
+    "check": "node --test scripts/project-content.test.mjs && node scripts/check-site.mjs",
     "export:github": "node scripts/export-github.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }
