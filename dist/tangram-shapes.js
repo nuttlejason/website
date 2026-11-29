@@ -57,7 +57,6 @@ const referenceShapes=[
   ]}
 ].map(shape=>({...shape,pieces:shape.pieces.map(p=>p.map(([x,y])=>[x*r,y*r]))}));
 const shapes=[{name:'SQUARE',pieces:square},...referenceShapes.slice(0,2),
-  {name:'DIAMOND',pieces:square.map(p=>p.map(([x,y])=>[(x-y)/r,(x+y)/r]))},
   ...referenceShapes.slice(2)];
 const a=2-r-h,b=2+h,bunnyX=2-r,bunnyY=-2-r;
 const turn=(p,degrees,origin)=>{const angle=degrees*Math.PI/180;return p.map(([x,y])=>[origin[0]+x*Math.cos(angle)-y*Math.sin(angle),origin[1]+x*Math.sin(angle)+y*Math.cos(angle)]);};

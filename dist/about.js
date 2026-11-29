@@ -41,12 +41,13 @@
     svg.appendChild(tile);
     return tile;
   });
-  const cycle=7000;
-  let elapsed=0,previous=null,frame=null,lastRest=-1;
+  const hold=1680,travel=3640,firstHold=250;
+  const cycle=hold+travel;
+  let elapsed=hold-firstHold,previous=null,frame=null,lastRest=-1;
   function draw(time){
     const step=Math.floor(time/cycle)%poses.length;
-    const phase=(time%cycle)/cycle;
-    const progress=Math.max(0,Math.min(1,(phase-.48)/.52));
+    const phase=time%cycle;
+    const progress=Math.max(0,Math.min(1,(phase-hold)/travel));
     if(progress===0 && lastRest===step)return;
     lastRest=progress===0?step:-1;
     const t=progress*progress*(3-2*progress);
@@ -76,7 +77,7 @@
     const reduced=motion && motion.matches;
     button.hidden=!!reduced || !window.requestAnimationFrame;
     button.textContent=paused?'Play motion':'Pause motion';
-    if(reduced){elapsed=0;draw(0);}
+    if(reduced){elapsed=hold-firstHold;draw(elapsed);}
     if(button.hidden || paused || !visible || document.hidden){
       if(frame!==null)window.cancelAnimationFrame(frame);
       frame=null;previous=null;
