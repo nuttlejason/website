@@ -1,8 +1,8 @@
 'use strict';
 (() => {
   const svg=document.querySelector('#about-tangram'),button=document.querySelector('#pause-dance');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const animations=[];let paused=false,visible=true;
+  const motion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=false,visible=true;
   const shapes=window.TangramShapes;
   const center=points=>points.reduce((c,p)=>[c[0]+p[0]/points.length,c[1]+p[1]/points.length],[0,0]);
   const local=points=>{const c=center(points);return points.map(p=>[p[0]-c[0],p[1]-c[1]]);};
@@ -34,48 +34,59 @@
       return {x:360+(cx+(shape.name==='BUNNY' && i===6?Math.SQRT2/4:0)-(left+right)/2)*scale,y:160+(cy+(shape.name==='DOLPHIN' && i===2?Math.SQRT2/4:0)-(top+bottom)/2)*scale,scale,...orientation(bases[i],local(points))};
     });
   });
-  const transform=p=>`translate(${p.x}px,${p.y}px) rotate(${p.angle}deg) scale(${p.scale*p.flip},${p.scale})`;
-  bases.forEach((points,i)=>{
-    const group=document.createElementNS('http://www.w3.org/2000/svg','g');
-    const polygon=document.createElementNS('http://www.w3.org/2000/svg','polygon');
-    polygon.setAttribute('points',points.map(([x,y])=>`${x*.975},${y*.975}`).join(' '));
-    polygon.setAttribute('fill',i===4?'#4a8fd8':'#e7e7e4');
-    group.style.transform=transform(poses[0][i]);
-    group.append(polygon);svg.append(group);
-    if(typeof group.animate!=='function')return;
-    const frames=[];
-    let angle=poses[0][i].angle;
-    for(let step=0;step<poses.length;step++){
-      const pose={...poses[step][i],angle};
-      const next={...poses[(step+1)%poses.length][i]};
-      // Choose the equivalent orientation nearest the previous resting pose.
-      const period=i===4?90:i===6?180:360;
-      angle=next.angle+period*Math.round((angle-next.angle)/period);
-      next.angle=angle;
-      const offset=fraction=>(step+fraction)/poses.length;
-      frames.push(
-        {transform:transform(pose),offset:offset(0)},
-        {transform:transform(pose),offset:offset(.48),easing:'cubic-bezier(.42,0,.22,1)'},
-        {transform:transform(next),offset:offset(1)}
-      );
-    }
-    animations.push(group.animate(frames,{duration:shapes.length*7000,iterations:Infinity,easing:'linear'}));
+  // Draw in viewBox units. The browser scales the finished figure as one SVG.
+  const tiles=bases.map((_,i)=>{
+    const tile=document.createElementNS('http://www.w3.org/2000/svg','polygon');
+    tile.setAttribute('fill',i===4?'#4a8fd8':'#e7e7e4');
+    svg.appendChild(tile);
+    return tile;
   });
-  // Share a clock so all seven pieces arrive together.
-  const start=document.timeline?.currentTime;
-  if(start!=null)animations.forEach(animation=>{animation.startTime=start;});
-  function sync(){
-    button.hidden=motion.matches||!animations.length;
-    button.textContent=paused?'Play motion':'Pause motion';
-    animations.forEach(animation=>{
-      if(motion.matches){animation.pause();animation.currentTime=0;}
-      else if(paused||!visible||document.hidden)animation.pause();
-      else animation.play();
+  const cycle=7000;
+  let elapsed=0,previous=null,frame=null,lastRest=-1;
+  function draw(time){
+    const step=Math.floor(time/cycle)%poses.length;
+    const phase=(time%cycle)/cycle;
+    const progress=Math.max(0,Math.min(1,(phase-.48)/.52));
+    if(progress===0 && lastRest===step)return;
+    lastRest=progress===0?step:-1;
+    const t=progress*progress*(3-2*progress);
+    bases.forEach((vertices,i)=>{
+      const from=poses[step][i],to=poses[(step+1)%poses.length][i];
+      const period=i===4?90:i===6?180:360;
+      const delta=to.angle-from.angle;
+      const angle=(from.angle+t*(delta-period*Math.round(delta/period)))*Math.PI/180;
+      const c=Math.cos(angle),s=Math.sin(angle);
+      const cx=from.x+(to.x-from.x)*t,cy=from.y+(to.y-from.y)*t;
+      // Only the reversible parallelogram turns edge-on when changing handedness.
+      const facing=from.flip===to.flip?from.flip:from.flip*Math.cos(Math.PI*t);
+      const points=vertices.map(([x,y])=>{
+        const u=x*facing*unit*.975,v=y*unit*.975;
+        return (cx+c*u-s*v)+','+(cy+s*u+c*v);
+      });
+      tiles[i].setAttribute('points',points.join(' '));
     });
   }
+  function tick(now){
+    if(previous!==null)elapsed=(elapsed+now-previous)%(cycle*poses.length);
+    previous=now;
+    draw(elapsed);
+    frame=window.requestAnimationFrame(tick);
+  }
+  function sync(){
+    const reduced=motion && motion.matches;
+    button.hidden=!!reduced || !window.requestAnimationFrame;
+    button.textContent=paused?'Play motion':'Pause motion';
+    if(reduced){elapsed=0;draw(0);}
+    if(button.hidden || paused || !visible || document.hidden){
+      if(frame!==null)window.cancelAnimationFrame(frame);
+      frame=null;previous=null;
+    }else if(frame===null)frame=window.requestAnimationFrame(tick);
+  }
+  draw(0);
   button.addEventListener('click',()=>{paused=!paused;sync();});
   document.addEventListener('visibilitychange',sync);
-  motion.addEventListener('change',sync);
-  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(svg);
+  if(motion && motion.addEventListener)motion.addEventListener('change',sync);
+  else if(motion && motion.addListener)motion.addListener(sync);
+  if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();}).observe(svg);
   sync();
 })();
