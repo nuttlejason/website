@@ -76,5 +76,5 @@ location.href='https://example.test/projects/?type=Unknown';
 listeners.popstate();
 assert.equal(rows.filter(row=>!row.hidden).length,tiles.length,'Unknown filters fall back to all work');
 const about=await readFile(path.join(root,'about/index.html'),'utf8');
-assert(about.includes('id="about-tangram"')&&about.includes('src="/about.js?v=fast-cycle"'));
+assert(about.includes('id="about-tangram"')&&about.includes('src="/about.js?v=hold-1500"'));
 console.log(`Checked ${pages} pages, ${tiles.length} tagged projects, JavaScript syntax, and ${links} local links.`);
