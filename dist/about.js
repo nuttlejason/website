@@ -41,7 +41,7 @@
     svg.appendChild(tile);
     return tile;
   });
-  const hold=1680,travel=3640,firstHold=250;
+  const hold=850,travel=1350,firstHold=100;
   const cycle=hold+travel;
   let elapsed=hold-firstHold,previous=null,frame=null,lastRest=-1;
   function draw(time){
