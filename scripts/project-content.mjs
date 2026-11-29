@@ -73,7 +73,7 @@ export const isPublic=project=>!project.draft&&!project.hidden;
 export function mediaPath(project,url){
   const prefix=mediaPrefix+project.slug+'/';
   if(!url.startsWith(prefix)||!filePattern.test(url.slice(prefix.length)))throw Error('Media path must use the project folder and naming convention: '+url+' ('+project.slug+')');
-  return path.join(project.slug,url.slice(prefix.length));
+  return path.posix.join(project.slug,url.slice(prefix.length));
 }
 async function existsFile(file){return (await stat(file).catch(()=>null))?.isFile()===true;}
 export async function videoPoster(project,url){

@@ -61,10 +61,11 @@
 .project-tags{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:18px}
 .project-tags a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 0}
 .project-tags a:hover{color:var(--cyan)}
-.about-page .markdown-body{margin-top:28px;max-width:660px}
-.about-page .markdown-body h1{font-size:28px;margin:28px 0}
+.about-page .markdown-body{margin-top:clamp(32px,6vw,72px);max-width:54ch;line-height:1.55}
+.about-page .markdown-body h1{font-size:1rem;font-weight:400;color:var(--muted);margin:0 0 1.4rem}.about-page .markdown-body p+p{font-size:1rem;margin-top:1.4rem}
 .about-dance{margin-top:32px}
 #about-tangram{display:block;width:100%;height:auto;max-height:340px;overflow:hidden}
 #pause-dance{display:block;margin-left:auto;min-height:44px;font-size:14px;color:var(--muted)}
 #pause-dance[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.project-symbol polygon,.project-thumb{transition:none}}
+.about-page .markdown-body p,.about-page .markdown-body p+p{margin:.35rem 0;font-size:1rem;text-transform:none}

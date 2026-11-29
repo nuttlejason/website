@@ -20,13 +20,18 @@
     }
     throw new Error('Tangram piece is not congruent');
   }
+  // One physical size for the set, including during transitions.
+  const unit=Math.min(48,...shapes.flatMap(({pieces})=>{
+    const points=pieces.flat(), xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
+    return [560/(Math.max(...xs)-Math.min(...xs)),260/(Math.max(...ys)-Math.min(...ys))];
+  }));
   const poses=shapes.map(shape=>{
     const points=shape.pieces.flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
     const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
-    const scale=Math.min(48,560/(right-left),260/(bottom-top));
+    const scale=unit;
     return shape.pieces.map((points,i)=>{
       const [cx,cy]=center(points);
-      return {x:360+(cx-(left+right)/2)*scale,y:160+(cy-(top+bottom)/2)*scale,scale,...orientation(bases[i],local(points))};
+      return {x:360+(cx+(shape.name==='BUNNY' && i===6?Math.SQRT2/4:0)-(left+right)/2)*scale,y:160+(cy+(shape.name==='DOLPHIN' && i===2?Math.SQRT2/4:0)-(top+bottom)/2)*scale,scale,...orientation(bases[i],local(points))};
     });
   });
   const transform=p=>`translate(${p.x}px,${p.y}px) rotate(${p.angle}deg) scale(${p.scale*p.flip},${p.scale})`;
@@ -39,17 +44,21 @@
     group.append(polygon);svg.append(group);
     if(typeof group.animate!=='function')return;
     const frames=[];
-    poses.forEach((form,j)=>{
-      const pose=form[i],next=poses[(j+1)%poses.length][i],a=i*Math.PI*2/7+j*.4;
-      const at=fraction=>(j+fraction)/poses.length;
+    let angle=poses[0][i].angle;
+    for(let step=0;step<poses.length;step++){
+      const pose={...poses[step][i],angle};
+      const next={...poses[(step+1)%poses.length][i]};
+      // Choose the equivalent orientation nearest the previous resting pose.
+      const period=i===4?90:i===6?180:360;
+      angle=next.angle+period*Math.round((angle-next.angle)/period);
+      next.angle=angle;
+      const offset=fraction=>(step+fraction)/poses.length;
       frames.push(
-        {transform:transform(pose),offset:at(0)},
-        {transform:transform(pose),offset:at(.45)},
-        {transform:transform({...pose,x:360+Math.cos(a)*205,y:160+Math.sin(a)*85,scale:28,angle:pose.angle+90}),offset:at(.67)},
-        {transform:transform(next),offset:at(.94)},
-        {transform:transform(next),offset:at(1)}
+        {transform:transform(pose),offset:offset(0)},
+        {transform:transform(pose),offset:offset(.48),easing:'cubic-bezier(.42,0,.22,1)'},
+        {transform:transform(next),offset:offset(1)}
       );
-    });
+    }
     animations.push(group.animate(frames,{duration:shapes.length*7000,iterations:Infinity,easing:'linear'}));
   });
   // Share a clock so all seven pieces arrive together.

@@ -32,7 +32,7 @@ assert.deepEqual(tiles.filter(tile=>tile[2]==='true').map(tile=>tile[3].split('/
 const projectDirs=(await readdir(path.join(root,'projects'),{withFileTypes:true})).filter(entry=>entry.isDirectory()).map(entry=>entry.name).sort();
 assert.deepEqual(projectDirs,publicProjects.map(project=>project.slug).sort(),'No stale, draft, or hidden project pages may be generated');
 const expectedMedia=(await Promise.all(publicProjects.map(referencedMedia))).flat().sort();
-const actualMedia=(await walk(publicMediaDir)).map(file=>path.relative(publicMediaDir,file)).sort();
+const actualMedia=(await walk(publicMediaDir)).map(file=>path.relative(publicMediaDir,file).split(path.sep).join("/")).sort();
 assert.deepEqual(actualMedia,expectedMedia,'Only explicitly referenced public project media, thumbnails, and video posters may be published');
 for(const file of actualMedia){
   assert((await readFile(path.join(publicMediaDir,file))).equals(await readFile(path.join(mediaDir,file))), 'Media changed during build: '+file);
