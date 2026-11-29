@@ -18,10 +18,10 @@ content. No installation is needed to run the build and checks.
 
 ## Move when ready
 
-1. Review the About wording and the tags in `content/projects.md`. These tags
+1. Review the About wording and the tags in `content/website.md`. These tags
    were assigned from the existing project descriptions and can be edited.
 2. Review the undated Dream Car entry and the ukulele's original ongoing-work
-   description. Replace the 3D Models placeholder when downloads are ready.
+   description. The former 3D Models placeholder was removed; MakerWorld is linked from About.
    Candle still needs a 22.5-degree flame adjustment or removal from the game.
 3. Create the intended GitHub repository and choose its visibility. Export the
    committed source into an empty folder, then initialize Git there and push
@@ -39,14 +39,14 @@ Configuration reference: [Vercel project configuration](https://vercel.com/docs/
 
 ## Routine updates after the move
 
-Edit `content/about.md` or the master `content/projects.md`, add any original
+Edit the master `content/website.md`, add any original
 project media under `content/media/projects/<slug>/`, and run
 `npm run build && npm run check`. Commit the source changes; GitHub Pages
 automatically builds and deploys on pushes to main. Generated project pages
 and published media are not tracked. See the README for naming and visibility
 controls.
 
-Tags use a comma-separated `tags:` field. Supported types are Engineering, Art,
+Tags use a comma-separated `tags` table row. Supported types are Engineering, Art,
 Code, Fabrication, Interactive, and Experiment. A project may have multiple
 tags. Selecting All restores the full list; filtered results stay newest first.
 Dates, titles, and tags remain content, rather than being hard-coded into the UI.

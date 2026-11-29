@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseProjects,isPublic,mediaPath,referencedMedia} from './project-content.mjs';
+import {readFile} from 'node:fs/promises';
+import {parseWebsite,loadWebsite,themeCSS,parseProjects,isPublic,mediaPath,referencedMedia} from './project-content.mjs';
 
 function block(slug,changes={},body='Description.'){
   const meta={slug,title:'Example',date:'2026-01-15',tags:'Art, Engineering',featured:'false',draft:'false',hidden:'false',thumbnail:'/media/projects/'+slug+'/thumbnail.jpg',...changes};
@@ -36,4 +37,16 @@ test('Unfinished and hidden projects may have no media; visible entries need a t
 test('Fenced examples cannot accidentally become projects',()=>{
   const source=block('one',{},'```markdown\n---\nslug: example\n---\n```')+block('two');
   assert.deepEqual(parseProjects(source).map(p=>p.slug),['one','two']);
+});
+
+test('Master Markdown tables preserve projects and reject invalid settings',async()=>{
+  const website=await loadWebsite();
+  assert(website.projects.length>1);
+  assert(website.about.includes('# About'));
+  assert(themeCSS(website).includes('--font-sans:'));
+  const source=await readFile(new URL('../content/website.md',import.meta.url),'utf8');
+  const first=website.projects[0];
+  assert.deepEqual(parseWebsite(source).projects,website.projects);
+  assert.throws(()=>parseWebsite(source.replace('| slug | '+first.slug+' |','| slug | mismatch |')),/slug row/);
+  assert.throws(()=>parseWebsite(source.replace('| bg | '+website.palette.bg+' |','| bg | invalid |')),/palette color/);
 });

@@ -37,7 +37,7 @@
   // Draw in viewBox units. The browser scales the finished figure as one SVG.
   const tiles=bases.map((_,i)=>{
     const tile=document.createElementNS('http://www.w3.org/2000/svg','polygon');
-    tile.setAttribute('fill',i===4?'#4a8fd8':'#e7e7e4');
+    tile.setAttribute('fill',i===4?'var(--cyan)':'var(--ink)');
     svg.appendChild(tile);
     return tile;
   });

@@ -1,16 +1,88 @@
----
-slug: chime-spectrum
-title: Chime Spectrum
-date: 2024-07
-date_label: July 2024
-tags: Art, Engineering, Interactive, Fabrication
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/chime-spectrum/thumbnail.jpg
-source_order: 0
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1-1
----
+# Portfolio website — master content and design
+
+Edit this document to manage the website's content, fonts and colors. The build generates About, project pages and the shared theme stylesheet. Layout and interaction code remain in CSS and JavaScript.
+
+## Aesthetic
+
+A restrained, dark, geometric portfolio with a playful tangram as its organizing motif. Seven rigid shapes form an unconventional navigation system, alternating between recognizable silhouettes. Use a charcoal background, warm off-white text, white shapes, muted secondary text and a single blue accent for hover, selection and focus. Typography is plain, modern and unornamented: system sans-serif for primary content and monospace for utility labels. Favor generous negative space, fine rules, regular-weight type, uncluttered project rows and photography over decorative UI. The About animation continues the homepage's geometry; its More links remain minimal. The puzzle page resembles physical paper cards on a dark work surface. Maintain responsive layouts, keyboard interaction and reduced-motion support. Existing favicon artwork and project media retain their original colors.
+
+## Fonts
+
+| Setting | Value |
+| --- | --- |
+| sans | Arial, Helvetica, sans-serif |
+| mono | 'Courier New', monospace |
+
+## Palette
+
+| Setting | Value |
+| --- | --- |
+| bg | #1d1e1e |
+| ink | #e7e7e4 |
+| muted | #a0a2a0 |
+| line | #626564 |
+| cyan | #4a8fd8 |
+| white | #ffffff |
+| row-line | #454847 |
+| row-number | #737877 |
+| photo-bg | #171919 |
+| video-bg | #111111 |
+| code-bg | #282a2b |
+| card-stack-dark | #bdbfbd |
+| card-stack-light | #dedfdb |
+| card-paper | #f4f4f0 |
+| card-shadow | #00000022 |
+| solution-blue | #3979bc |
+| card-border | #555957 |
+| workspace-line | #464947 |
+| disabled-ink | #707571 |
+| board-bg | #222424 |
+| board-dot | #4a514b |
+| button-ink | #102235 |
+| button-hover | #76afe9 |
+| overlay | #000000bf |
+
+Use six- or eight-digit hexadecimal colors. The build generates dist/theme.css; do not edit it directly.
+
+## About
+
+# About
+
+Lives and works in New Haven, Connecticut.
+
+Works with motion, sound, and play.
+
+Earned a BA in Art and a BS in Engineering Sciences (Mechanical) at Yale University.
+
+## More links
+
+| Label | URL |
+| --- | --- |
+| MakerWorld | https://makerworld.com/en/@NuttleJason |
+
+## Project editing
+
+Copy a project block to add a new project. Keep the project heading and settings table; the slug row must match the heading. Use unique lowercase hyphenated slugs, dates as YYYY, YYYY-MM or YYYY-MM-DD (or blank), and comma-separated tags: Engineering, Art, Code, Fabrication, Interactive, Experiment. Newest dates appear first; source_order breaks ties. All three flags use true/false. Only projects with draft and hidden both false are published; featured controls the Featured filter. Hidden/draft source remains visible in this public repository.
+
+Store media in content/media/projects/<slug>/ and reference it as /media/projects/<slug>/filename. Public projects require thumbnail.jpg (or .jpeg, .png, .webp, .avif). Use photo-01.jpg, animation-01.gif, video-01.mp4 and optional video-01-poster.jpg (at least two digits). Only referenced public media and required thumbnails/posters are copied. Standalone Markdown links to MP4s become video players.
+
+## Projects
+
+### Project: chime-spectrum
+
+| Setting | Value |
+| --- | --- |
+| slug | chime-spectrum |
+| title | Chime Spectrum |
+| date | 2024-07 |
+| date_label | July 2024 |
+| tags | Art, Engineering, Interactive, Fabrication |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/chime-spectrum/thumbnail.jpg |
+| source_order | 0 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1-1 |
 
 **Medium:** Dichroic plastic, aluminum, steel, amplification, custom electronics
 
@@ -22,19 +94,21 @@ Created in partnership with [Creative Machines](https://www.creativemachines.com
 
 [Watch Chime Spectrum](/media/projects/chime-spectrum/video-01.mp4)
 
----
-slug: drum-nexus
-title: Drum Nexus
-date: 2024-07
-date_label: July 2024
-tags: Art, Engineering, Interactive
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/drum-nexus/thumbnail.jpg
-source_order: 3
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1-1-1
----
+### Project: drum-nexus
+
+| Setting | Value |
+| --- | --- |
+| slug | drum-nexus |
+| title | Drum Nexus |
+| date | 2024-07 |
+| date_label | July 2024 |
+| tags | Art, Engineering, Interactive |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/drum-nexus/thumbnail.jpg |
+| source_order | 3 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1-1-1 |
 
 **Medium:** Armorite MDF, stainless steel, buckets, triangle, custom electronics
 
@@ -48,19 +122,21 @@ Developed in partnership with [Creative Machines](https://www.creativemachines.c
 
 [Watch Drum Nexus](/media/projects/drum-nexus/video-01.mp4)
 
----
-slug: signal-symphony
-title: Signal Symphony
-date: 2024-05
-date_label: May 2024
-tags: Art, Engineering, Experiment
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/signal-symphony/thumbnail.jpg
-source_order: 2
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1
----
+### Project: signal-symphony
+
+| Setting | Value |
+| --- | --- |
+| slug | signal-symphony |
+| title | Signal Symphony |
+| date | 2024-05 |
+| date_label | May 2024 |
+| tags | Art, Engineering, Experiment |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/signal-symphony/thumbnail.jpg |
+| source_order | 2 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5-1 |
 
 **Medium:** Stainless steel, custom printed circuit boards
 
@@ -78,19 +154,21 @@ Created during a Yale CCAM fellowship in partnership with the Yale Advanced Prot
 
 [Watch Signal Symphony](/media/projects/signal-symphony/video-01.mp4)
 
----
-slug: deltachord
-title: Deltachord
-date: 2023-08
-date_label: August 2023
-tags: Engineering, Code, Interactive
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/deltachord/thumbnail.jpg
-source_order: 4
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/deltachord
----
+### Project: deltachord
+
+| Setting | Value |
+| --- | --- |
+| slug | deltachord |
+| title | Deltachord |
+| date | 2023-08 |
+| date_label | August 2023 |
+| tags | Engineering, Code, Interactive |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/deltachord/thumbnail.jpg |
+| source_order | 4 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/deltachord |
 
 **Medium:** Teensy 4.1, acrylic, repurposed cigar box, electronics
 
@@ -100,19 +178,21 @@ I also incorporated distortion to give the instrument a more textured sound and 
 
 ![Deltachord](/media/projects/deltachord/thumbnail.jpg)
 
----
-slug: things-fall-apart
-title: Things Fall Apart
-date: 2023-06
-date_label: June 2023
-tags: Art, Engineering, Experiment
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/things-fall-apart/thumbnail.jpg
-source_order: 10
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-3
----
+### Project: things-fall-apart
+
+| Setting | Value |
+| --- | --- |
+| slug | things-fall-apart |
+| title | Things Fall Apart |
+| date | 2023-06 |
+| date_label | June 2023 |
+| tags | Art, Engineering, Experiment |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/things-fall-apart/thumbnail.jpg |
+| source_order | 10 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-3 |
 
 **Medium:** Plywood, motor, batteries, knife
 
@@ -124,19 +204,21 @@ The project has received more than nine million views on Instagram.
 
 [Watch Things Fall Apart](/media/projects/things-fall-apart/video-01.mp4)
 
----
-slug: a-perfectly-clean-sheet-of-glass
-title: A Perfectly Clean Sheet of Glass
-date: 2023-04
-date_label: April 2023
-tags: Art, Engineering, Experiment
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/a-perfectly-clean-sheet-of-glass/thumbnail.jpg
-source_order: 9
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-1
----
+### Project: a-perfectly-clean-sheet-of-glass
+
+| Setting | Value |
+| --- | --- |
+| slug | a-perfectly-clean-sheet-of-glass |
+| title | A Perfectly Clean Sheet of Glass |
+| date | 2023-04 |
+| date_label | April 2023 |
+| tags | Art, Engineering, Experiment |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/a-perfectly-clean-sheet-of-glass/thumbnail.jpg |
+| source_order | 9 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-1 |
 
 **Medium:** Steel wire, custom electronics, concrete, feathers, one-dollar bill
 
@@ -146,19 +228,21 @@ Inspired by birds killed in window collisions, the work takes the form of a mech
 
 [Watch A Perfectly Clean Sheet of Glass](/media/projects/a-perfectly-clean-sheet-of-glass/video-01.mp4)
 
----
-slug: to-catch-a-falling-star
-title: To Catch a Falling Star
-date: 2023-04
-date_label: April 2023
-tags: Art, Fabrication
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/to-catch-a-falling-star/thumbnail.jpg
-source_order: 12
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5
----
+### Project: to-catch-a-falling-star
+
+| Setting | Value |
+| --- | --- |
+| slug | to-catch-a-falling-star |
+| title | To Catch a Falling Star |
+| date | 2023-04 |
+| date_label | April 2023 |
+| tags | Art, Fabrication |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/to-catch-a-falling-star/thumbnail.jpg |
+| source_order | 12 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-5 |
 
 **Medium:** Laser-cut paper
 
@@ -168,19 +252,21 @@ Every community distills its desires and values into shared ideals. Perhaps new 
 
 ![To Catch a Falling Star](/media/projects/to-catch-a-falling-star/thumbnail.jpg)
 
----
-slug: need-a-hand
-title: Need a Hand?
-date: 2023-03
-date_label: March 2023
-tags: Art, Engineering, Fabrication
-featured: true
-draft: false
-hidden: false
-thumbnail: /media/projects/need-a-hand/thumbnail.jpg
-source_order: 8
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-2
----
+### Project: need-a-hand
+
+| Setting | Value |
+| --- | --- |
+| slug | need-a-hand |
+| title | Need a Hand? |
+| date | 2023-03 |
+| date_label | March 2023 |
+| tags | Art, Engineering, Fabrication |
+| featured | true |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/need-a-hand/thumbnail.jpg |
+| source_order | 8 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-2 |
 
 **Medium:** Laser-cut acrylic, custom electronics
 
@@ -192,19 +278,21 @@ The finger linkages were designed using [Linkage](https://blog.rectorsquid.com/l
 
 ![Need a Hand?](/media/projects/need-a-hand/thumbnail.jpg)
 
----
-slug: generative-design-electric-ukulele
-title: Generative Design Electric Ukulele
-date: 2023-01
-date_label: January 2023 - Ongoing
-tags: Engineering, Fabrication, Experiment
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/generative-design-electric-ukulele/thumbnail.jpg
-source_order: 1
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-4
----
+### Project: generative-design-electric-ukulele
+
+| Setting | Value |
+| --- | --- |
+| slug | generative-design-electric-ukulele |
+| title | Generative Design Electric Ukulele |
+| date | 2023-01 |
+| date_label | January 2023 - Ongoing |
+| tags | Engineering, Fabrication, Experiment |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/generative-design-electric-ukulele/thumbnail.jpg |
+| source_order | 1 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-4 |
 
 **Medium:** PLA, wood
 
@@ -220,19 +308,21 @@ The project also includes a collaboration with Evolve Additive Solutions on the 
 
 ![Generative Design Electric Ukulele · image 3](/media/projects/generative-design-electric-ukulele/photo-01.jpg)
 
----
-slug: walker
-title: Walker
-date: 2022-11
-date_label: November 2022
-tags: Engineering, Code, Experiment
-featured: false
-draft: false
-hidden: true
-thumbnail: /media/projects/walker/thumbnail.jpg
-source_order: 7
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/walker
----
+### Project: walker
+
+| Setting | Value |
+| --- | --- |
+| slug | walker |
+| title | Walker |
+| date | 2022-11 |
+| date_label | November 2022 |
+| tags | Engineering, Code, Experiment |
+| featured | false |
+| draft | false |
+| hidden | true |
+| thumbnail | /media/projects/walker/thumbnail.jpg |
+| source_order | 7 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/walker |
 
 **Medium:** Steel, copper, custom electronics
 
@@ -242,19 +332,21 @@ With Walker, I experimented with using servos and digital control to simplify th
 
 [Watch Walker](/media/projects/walker/video-01.mp4)
 
----
-slug: player-keyboard
-title: Player Keyboard
-date: 2021-12
-date_label: December 2021
-tags: Art, Engineering
-featured: false
-draft: false
-hidden: false
-thumbnail: /media/projects/player-keyboard/thumbnail.jpg
-source_order: 6
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-6
----
+### Project: player-keyboard
+
+| Setting | Value |
+| --- | --- |
+| slug | player-keyboard |
+| title | Player Keyboard |
+| date | 2021-12 |
+| date_label | December 2021 |
+| tags | Art, Engineering |
+| featured | false |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/player-keyboard/thumbnail.jpg |
+| source_order | 6 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/project-title-6 |
 
 **Medium:** Steel wire, motor, solder, keyboard from Goodwill
 
@@ -266,19 +358,21 @@ I consider it my best self-portrait.
 
 [Watch Player Keyboard](/media/projects/player-keyboard/video-01.mp4)
 
----
-slug: bmb
-title: BMB
-date: 2020-10
-date_label: October 2020
-tags: Art, Fabrication
-featured: true
-draft: false
-hidden: false
-thumbnail: /media/projects/bmb/thumbnail.jpg
-source_order: 11
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/bmb
----
+### Project: bmb
+
+| Setting | Value |
+| --- | --- |
+| slug | bmb |
+| title | BMB |
+| date | 2020-10 |
+| date_label | October 2020 |
+| tags | Art, Fabrication |
+| featured | true |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/bmb/thumbnail.jpg |
+| source_order | 11 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/bmb |
 
 **Medium:** Steel
 
@@ -290,19 +384,21 @@ To achieve the gentle curves of the original fruit, I built a custom furnace to 
 
 ![BMB · image 2](/media/projects/bmb/photo-01.jpg)
 
----
-slug: dream-car
-title: Dream Car
-date:
-date_label: Undated
-tags: Art, Engineering, Experiment
-featured: true
-draft: false
-hidden: false
-thumbnail: /media/projects/dream-car/thumbnail.jpg
-source_order: 5
-source: https://www.nuttlejason.com/portfolio-collections/my-portfolio/dream-car
----
+### Project: dream-car
+
+| Setting | Value |
+| --- | --- |
+| slug | dream-car |
+| title | Dream Car |
+| date |  |
+| date_label | Undated |
+| tags | Art, Engineering, Experiment |
+| featured | true |
+| draft | false |
+| hidden | false |
+| thumbnail | /media/projects/dream-car/thumbnail.jpg |
+| source_order | 5 |
+| source | https://www.nuttlejason.com/portfolio-collections/my-portfolio/dream-car |
 
 **Medium:** Toy Lamborghini, metal, contact microphone, custom electronics
 
@@ -316,19 +412,21 @@ Featured in [Yale News](https://news.yale.edu/2024/10/02/weird-little-creations-
 
 [Watch Dream Car](/media/projects/dream-car/video-01.mp4)
 
----
-slug: until-the-floor-is-clean
-title: Until the Floor Is Clean
-date:
-date_label: Work in progress
-tags: Art, Engineering, Code, Interactive, Experiment
-featured: false
-draft: true
-hidden: false
-thumbnail:
-source_order: 13
-source:
----
+### Project: until-the-floor-is-clean
+
+| Setting | Value |
+| --- | --- |
+| slug | until-the-floor-is-clean |
+| title | Until the Floor Is Clean |
+| date |  |
+| date_label | Work in progress |
+| tags | Art, Engineering, Code, Interactive, Experiment |
+| featured | false |
+| draft | true |
+| hidden | false |
+| thumbnail |  |
+| source_order | 13 |
+| source |  |
 
 **Medium:** Found Roomba, custom electronics
 
