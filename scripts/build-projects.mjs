@@ -50,7 +50,7 @@ for(const asset of assets){
   await copyFile(path.join(mediaDir,asset),target);
 }
 function page(title,body,script=''){
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d1e1e"><title>${escape(title)} · NUTTLE, JASON</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/projects.css"></head><body><header><a class="identity" href="/">NUTTLE, JASON</a></header>${body}${script}</body></html>\n`;
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d1e1e"><title>${escape(title)} · NUTTLE, JASON</title><link rel="icon" href="/blue-diamond.png" type="image/png" sizes="32x32"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/projects.css"></head><body><header><a class="identity" href="/">NUTTLE, JASON</a></header>${body}${script}</body></html>\n`;
 }
 // One rigid tangram tile per project, matching the approved photo-list study.
 const tilePoints=[
