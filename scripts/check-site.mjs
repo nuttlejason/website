@@ -77,4 +77,7 @@ listeners.popstate();
 assert.equal(rows.filter(row=>!row.hidden).length,tiles.length,'Unknown filters fall back to all work');
 const about=await readFile(path.join(root,'about/index.html'),'utf8');
 assert(about.includes('id="about-tangram"')&&about.includes('src="/about.js?v=hold-1500"'));
+assert(about.includes('id="about-more-title"')&&about.includes('href="https://makerworld.com/en/@NuttleJason"'),'About must link to MakerWorld');
+assert(about.indexOf('class="about-more"')>about.indexOf('class="about-dance"'),'More links must follow the tangram animation');
+assert(!(await readFile(path.join(root,'app.js'),'utf8')).includes("label:'3D MODELS'"),'Homepage must not show the 3D models tile');
 console.log(`Checked ${pages} pages, ${tiles.length} tagged projects, JavaScript syntax, and ${links} local links.`);
