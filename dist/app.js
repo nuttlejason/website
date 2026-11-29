@@ -1,12 +1,11 @@
 'use strict';
 const shapes=window.TangramShapes;
-const entries=[{label:'PROJECTS',key:'projects'},null,{label:'TANGRAM',key:'tangram'},null,{label:'ABOUT',key:'about'},{label:'INSTAGRAM',key:'instagram'},{label:'3D MODELS',key:'models'}];
+const entries=[{label:'PROJECTS',key:'projects'},null,{label:'TANGRAM',key:'tangram'},null,{label:'ABOUT',key:'about'},{label:'INSTAGRAM',key:'instagram'},null];
 const ns='http://www.w3.org/2000/svg';
 const svg=document.querySelector('#tangram');
 const dialog=document.querySelector('#detail');
 let current=-1;let animations=[];
-const content={models:{title:'3D models',html:'<p>Model files and downloads will be added here.</p>'}};
-function openEntry(key){if(['projects','about','tangram'].includes(key)){window.location.assign(`/${key}/`);return;}if(key==='instagram'){window.open('https://www.instagram.com/nuttlejason/','_blank','noopener,noreferrer');return;}const c=content[key];document.querySelector('#detail-title').textContent=c.title;document.querySelector('#detail-body').innerHTML=c.html;dialog.showModal();}
+function openEntry(key){if(['projects','about','tangram'].includes(key)){window.location.assign(`/${key}/`);return;}if(key==='instagram'){window.open('https://www.instagram.com/nuttlejason/','_blank','noopener,noreferrer');return;}}
 function el(tag,attrs){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;}
 // Place measured labels along real sides, not at the polygon center.
 // Triangle labels start/end near the right-angle corner; quadrilaterals
