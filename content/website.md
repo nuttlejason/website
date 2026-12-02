@@ -62,7 +62,7 @@ Earned a BA in Art and a BS in Engineering Sciences (Mechanical) at Yale Univers
 
 ## Project editing
 
-Copy a project block to add a new project. Keep the project heading and settings table; the slug row must match the heading. Use unique lowercase hyphenated slugs, dates as YYYY, YYYY-MM or YYYY-MM-DD (or blank), and comma-separated tags: Engineering, Art, Code, Fabrication, Interactive, Experiment. Newest dates appear first; source_order breaks ties. All three flags use true/false. Only projects with draft and hidden both false are published; featured controls the Featured filter. Hidden/draft source remains visible in this public repository.
+Copy a project block to add a new project. Keep the project heading and settings table; the slug row must match the heading. Use unique lowercase hyphenated slugs, dates as YYYY, YYYY-MM or YYYY-MM-DD (or blank), and comma-separated tags: Automata, Sound, Interaction, Code, Fabrication. Newest dates appear first; source_order breaks ties. All three flags use true/false. Only projects with draft and hidden both false are published; featured controls the Featured filter. Hidden/draft source remains visible in this public repository.
 
 Store media in content/media/projects/<slug>/ and reference it as /media/projects/<slug>/filename. Public projects require thumbnail.jpg (or .jpeg, .png, .webp, .avif). Use photo-01.jpg, animation-01.gif, video-01.mp4 and optional video-01-poster.jpg (at least two digits). Only referenced public media and required thumbnails/posters are copied. Standalone Markdown links to MP4s become video players.
 
@@ -76,8 +76,8 @@ Store media in content/media/projects/<slug>/ and reference it as /media/project
 | title | Chime Spectrum |
 | date | 2024-07 |
 | date_label | July 2024 |
-| tags | Art, Engineering, Interactive, Fabrication |
-| featured | false |
+| tags | Sound, Interaction |
+| featured | true |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/chime-spectrum/thumbnail.jpg |
@@ -102,7 +102,7 @@ Created in partnership with [Creative Machines](https://www.creativemachines.com
 | title | Drum Nexus |
 | date | 2024-07 |
 | date_label | July 2024 |
-| tags | Art, Engineering, Interactive |
+| tags | Sound, Interaction |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -130,7 +130,7 @@ Developed in partnership with [Creative Machines](https://www.creativemachines.c
 | title | Signal Symphony |
 | date | 2024-05 |
 | date_label | May 2024 |
-| tags | Art, Engineering, Experiment |
+| tags | Sound |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -162,7 +162,7 @@ Created during a Yale CCAM fellowship in partnership with the Yale Advanced Prot
 | title | Deltachord |
 | date | 2023-08 |
 | date_label | August 2023 |
-| tags | Engineering, Code, Interactive |
+| tags | Sound, Code |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -186,8 +186,8 @@ I also incorporated distortion to give the instrument a more textured sound and 
 | title | Things Fall Apart |
 | date | 2023-06 |
 | date_label | June 2023 |
-| tags | Art, Engineering, Experiment |
-| featured | false |
+| tags | Automata |
+| featured | true |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/things-fall-apart/thumbnail.jpg |
@@ -212,7 +212,7 @@ The project has received more than nine million views on Instagram.
 | title | A Perfectly Clean Sheet of Glass |
 | date | 2023-04 |
 | date_label | April 2023 |
-| tags | Art, Engineering, Experiment |
+| tags | Automata, Interaction, Sound |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -236,7 +236,7 @@ Inspired by birds killed in window collisions, the work takes the form of a mech
 | title | To Catch a Falling Star |
 | date | 2023-04 |
 | date_label | April 2023 |
-| tags | Art, Fabrication |
+| tags | Fabrication |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -260,8 +260,8 @@ Every community distills its desires and values into shared ideals. Perhaps new 
 | title | Need a Hand? |
 | date | 2023-03 |
 | date_label | March 2023 |
-| tags | Art, Engineering, Fabrication |
-| featured | true |
+| tags | Automata, Interaction, Fabrication |
+| featured | false |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/need-a-hand/thumbnail.jpg |
@@ -286,7 +286,7 @@ The finger linkages were designed using [Linkage](https://blog.rectorsquid.com/l
 | title | Generative Design Electric Ukulele |
 | date | 2023-01 |
 | date_label | January 2023 - Ongoing |
-| tags | Engineering, Fabrication, Experiment |
+| tags | Fabrication, Sound |
 | featured | false |
 | draft | false |
 | hidden | false |
@@ -316,7 +316,7 @@ The project also includes a collaboration with Evolve Additive Solutions on the 
 | title | Walker |
 | date | 2022-11 |
 | date_label | November 2022 |
-| tags | Engineering, Code, Experiment |
+| tags | Automata, Code |
 | featured | false |
 | draft | false |
 | hidden | true |
@@ -340,8 +340,8 @@ With Walker, I experimented with using servos and digital control to simplify th
 | title | Player Keyboard |
 | date | 2021-12 |
 | date_label | December 2021 |
-| tags | Art, Engineering |
-| featured | false |
+| tags | Automata |
+| featured | true |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/player-keyboard/thumbnail.jpg |
@@ -366,8 +366,8 @@ I consider it my best self-portrait.
 | title | BMB |
 | date | 2020-10 |
 | date_label | October 2020 |
-| tags | Art, Fabrication |
-| featured | true |
+| tags | Fabrication |
+| featured | false |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/bmb/thumbnail.jpg |
@@ -390,9 +390,9 @@ To achieve the gentle curves of the original fruit, I built a custom furnace to 
 | --- | --- |
 | slug | dream-car |
 | title | Dream Car |
-| date |  |
-| date_label | Undated |
-| tags | Art, Engineering, Experiment |
+| date | 2023-07 |
+| date_label | July 2023 |
+| tags | Automata, Sound |
 | featured | true |
 | draft | false |
 | hidden | false |
@@ -421,8 +421,8 @@ Featured in [Yale News](https://news.yale.edu/2024/10/02/weird-little-creations-
 | date | 2026-10 |
 | date_label | October 2026 |
 | video_poster | none |
-| tags | Art, Engineering, Code, Interactive, Experiment |
-| featured | false |
+| tags | Automata, Code |
+| featured | true |
 | draft | false |
 | hidden | false |
 | thumbnail | /media/projects/until-the-floor-is-clean/thumbnail.jpg |

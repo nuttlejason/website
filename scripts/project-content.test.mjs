@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {parseWebsite,loadWebsite,themeCSS,parseProjects,isPublic,mediaPath,referencedMedia} from './project-content.mjs';
 
 function block(slug,changes={},body='Description.'){
-  const meta={slug,title:'Example',date:'2026-01-15',tags:'Art, Engineering',featured:'false',draft:'false',hidden:'false',thumbnail:'/media/projects/'+slug+'/thumbnail.jpg',...changes};
+  const meta={slug,title:'Example',date:'2026-01-15',tags:'Automata, Sound',featured:'false',draft:'false',hidden:'false',thumbnail:'/media/projects/'+slug+'/thumbnail.jpg',...changes};
   return '---\n'+Object.entries(meta).map(([k,v])=>k+': '+v).join('\n')+'\n---\n\n'+body+'\n';
 }
 test('Repeated blocks preserve body, sort dates, and distinguish visibility flags',()=>{

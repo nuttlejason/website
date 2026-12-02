@@ -15,12 +15,12 @@ function filterProjects(type,updateURL=false){
   document.querySelector('#filter-status').textContent=count+' '+(count===1?'project':'projects')+(type==='All'?'':' · '+type);
   if(updateURL){
     const url=new URL(location.href);
-    if(type==='All')url.searchParams.delete('type');
+    if(type==='Featured')url.searchParams.delete('type');
     else url.searchParams.set('type',type);
     history.pushState(null,'',url);
   }
 }
 filterBar.hidden=false;
 filterButtons.forEach(button=>button.addEventListener('click',()=>filterProjects(button.dataset.filter,true)));
-window.addEventListener('popstate',()=>filterProjects(new URL(location.href).searchParams.get('type')||'All'));
-filterProjects(new URL(location.href).searchParams.get('type')||'All');
+window.addEventListener('popstate',()=>filterProjects(new URL(location.href).searchParams.get('type')||'Featured'));
+filterProjects(new URL(location.href).searchParams.get('type')||'Featured');

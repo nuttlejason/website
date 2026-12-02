@@ -63,7 +63,7 @@ const context={
 };
 runInNewContext(await readFile(path.join(root,'projects.js'),'utf8'),context);
 assert.equal(bar.hidden,false);
-assert.equal(rows.filter(row=>!row.hidden).length,tiles.length);
+assert.equal(rows.filter(row=>!row.hidden).length,featuredSlugs.length);
 for(const button of buttons){
   button.click();
   const type=button.dataset.filter;

@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
-export const categories=['Engineering','Art','Code','Fabrication','Interactive','Experiment'];
+export const categories=['Automata','Sound','Interaction','Code','Fabrication'];
 export const mediaDir=path.join(root,'content/media/projects');
 export const publicMediaDir=path.join(root,'dist/media/projects');
 export const mediaPrefix='/media/projects/';
