@@ -433,7 +433,9 @@ Featured in [Yale News](https://news.yale.edu/2024/10/02/weird-little-creations-
 
 Intelligence is slipping off the screen and into the objects around us. As these systems begin to take on our most ordinary acts of labor, our relationship to them becomes a moral question rather than a technical one. What does it mean to create intelligence for the sake of our own convenience?
 
-In Until the Floor Is Clean, a found Roomba is reprogrammed so that its behavior is shaped by a changing internal temperament and its encounters with its surroundings. Its movements suggest curiosity, anger, sadness, and confusion; at times, it even dances.
+Each time the Roomba powers on, it takes on one of six hidden temperaments. It starts out cleaning in familiar passes. As time passes and its bumper catches on things, the program tracks fatigue, frustration, curiosity, and confidence. These shifts change which of nine movement states it is likely to enter next.
+
+The same obstacle can draw very different responses. In anger, the Roomba stops its brush and gives the obstacle a few short bumps. In fear, it backs farther away and makes tentative turns before approaching again. Sometimes it breaks off cleaning to dance, spinning in place, rolling a short distance, then spinning again. The timing and direction vary with each performance.
 
 The work asks what changes in our relationship with a machine built to serve us when it appears to have feelings of its own.
 
