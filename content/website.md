@@ -437,6 +437,8 @@ The same obstacle can draw very different responses. In anger, the Roomba stops 
 
 The work asks what changes in our relationship with a machine built to serve us when it appears to have feelings of its own.
 
+Credit: Programming for this piece was assisted by AI.
+
 ![Roomba beside its wall label, with its hose looping around a gallery pedestal.](/media/projects/until-the-floor-is-clean/thumbnail.jpg)
 
 [Watch Until the Floor Is Clean](/media/projects/until-the-floor-is-clean/video-01.mp4)

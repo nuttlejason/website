@@ -19,6 +19,7 @@ async function markdown(body,project=null){
     if(line.startsWith('```')){flush();if(code!==null){out.push(`<pre><code>${escape(code.join('\n'))}</code></pre>`);code=null;}else code=[];continue;}
     if(code!==null){code.push(line);continue;}
     if(!line.trim()){flush();continue;}
+    if(line.startsWith('Credit: ')){flush();out.push(`<p class="ai-credit">${inline(line.slice(8))}</p>`);continue;}
     const video=line.match(/^\[([^\]]+)\]\(([^\s)]+\.mp4)\)$/);
     if(video){
       flush();
@@ -92,5 +93,5 @@ const about=website.about;
 const moreLinks=website.links.map(({label,url})=>`<a href="${safeURL(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span><span class="about-more-sr"> (opens in a new tab)</span></a>`).join('');
 const aboutTitle=about.match(/^#\s+(.+)$/m)?.[1]||'About';
 await mkdir(path.join(root,'dist/about'),{recursive:true});
-await writeFile(path.join(root,'dist/about/index.html'),page(aboutTitle,`<main class="project-detail about-page"><a class="back-link" href="/">← Home</a><article class="markdown-body">${await markdown(about)}</article><section class="about-dance" aria-label="Dancing tangram"><svg id="about-tangram" viewBox="0 0 720 320" aria-hidden="true"></svg><button id="pause-dance" type="button" hidden>Pause motion</button></section><section class="about-more" aria-labelledby="about-more-title"><h2 id="about-more-title">More</h2><nav aria-label="More links">${moreLinks}</nav></section></main>`,'<script src="/tangram-shapes.js?v=7848b23"></script><script src="/about.js?v=hold-1500"></script>'));
+await writeFile(path.join(root,'dist/about/index.html'),page(aboutTitle,`<main class="project-detail about-page"><a class="back-link" href="/">← Home</a><article class="markdown-body">${await markdown(about)}</article><section class="about-dance" aria-label="Dancing tangram"><svg id="about-tangram" viewBox="0 0 720 320" aria-hidden="true"></svg><button id="pause-dance" type="button" hidden>Pause motion</button></section><section class="about-more" aria-labelledby="about-more-title"><h2 id="about-more-title">More</h2><nav aria-label="More links">${moreLinks}</nav><p class="ai-credit">This website was designed in collaboration with AI.</p></section></main>`,'<script src="/tangram-shapes.js?v=7848b23"></script><script src="/about.js?v=hold-1500"></script>'));
 console.log(`Built About and ${projects.length} public project pages; omitted ${allProjects.length-projects.length} hidden or draft projects.`);
