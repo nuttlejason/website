@@ -8,7 +8,7 @@ export const mediaDir=path.join(root,'content/media/projects');
 export const publicMediaDir=path.join(root,'dist/media/projects');
 export const mediaPrefix='/media/projects/';
 const flags=['featured','draft','hidden'];
-const keys=new Set(['slug','title','date','date_label','tags',...flags,'thumbnail','source_order','source']);
+const keys=new Set(['slug','title','date','date_label','tags',...flags,'video_poster','thumbnail','source_order','source']);
 const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const thumbPattern=/^thumbnail\.(?:jpe?g|png|webp|avif)$/;
 const filePattern=/^(?:thumbnail\.(?:jpe?g|png|webp|avif)|photo-\d{2,}\.(?:jpe?g|png|webp|avif)|animation-\d{2,}\.gif|video-\d{2,}\.mp4|video-\d{2,}-poster\.(?:jpe?g|png|webp|avif))$/;
@@ -145,7 +145,7 @@ export function mediaPath(project,url){
 }
 async function existsFile(file){return (await stat(file).catch(()=>null))?.isFile()===true;}
 export async function videoPoster(project,url){
-  if(!url.startsWith(mediaPrefix))return '';
+  if(project.video_poster==='none'||!url.startsWith(mediaPrefix))return '';
   const relative=mediaPath(project,url);
   for(const ext of ['jpg','jpeg','png','webp','avif']){
     const poster=relative.replace(/\.mp4$/,'-poster.'+ext);

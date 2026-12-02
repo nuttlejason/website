@@ -418,8 +418,9 @@ Featured in [Yale News](https://news.yale.edu/2024/10/02/weird-little-creations-
 | --- | --- |
 | slug | until-the-floor-is-clean |
 | title | Until the Floor Is Clean |
-| date |  |
-| date_label | Work in progress |
+| date | 2026-10 |
+| date_label | October 2026 |
+| video_poster | none |
 | tags | Art, Engineering, Code, Interactive, Experiment |
 | featured | false |
 | draft | false |

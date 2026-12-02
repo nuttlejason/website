@@ -24,7 +24,7 @@ async function markdown(body,project=null){
       flush();
       const poster=project?await videoPoster(project,video[2]):'';
       const posterAttr=poster?` poster="${safeURL(poster)}"`:'';
-      out.push(`<video controls playsinline preload="none"${posterAttr} aria-label="${escape(video[1])}"><source src="${safeURL(video[2])}" type="video/mp4"><a href="${safeURL(video[2])}">${escape(video[1])}</a></video>`);continue;
+      out.push(`<video controls playsinline preload="${poster ? 'none' : 'metadata'}"${posterAttr} aria-label="${escape(video[1])}"><source src="${safeURL(video[2])}" type="video/mp4"><a href="${safeURL(video[2])}">${escape(video[1])}</a></video>`);continue;
     }
     const heading=line.match(/^(#{1,6})\s+(.+)$/),item=line.match(/^\s*(-|\d+\.)\s+(.+)$/);
     if(heading){flush();out.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`);}
