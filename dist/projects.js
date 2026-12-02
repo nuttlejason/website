@@ -9,6 +9,10 @@ function filterProjects(type,updateURL=false){
   allProjects.forEach(link=>{
     const show=type==='All'||(type==='Featured'?link.dataset.featured==='true':link.dataset.tags.split(',').includes(type));
     link.hidden=!show;
+    const destination=new URL(link.href);
+    if(type==='Featured')destination.searchParams.delete('from');
+    else destination.searchParams.set('from',type);
+    link.href=destination.href;
     if(show)count++;
   });
   filterButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===type)));

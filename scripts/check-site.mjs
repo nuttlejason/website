@@ -44,7 +44,7 @@ for(const tile of tiles){
   assert.equal([...tile[4].matchAll(/class="project-thumb"/g)].length,1,'One photograph per current project');
 }
 // Exercise the production filter script using rows parsed from the built HTML.
-const rows=tiles.map(tile=>({dataset:{tags:tile[1],featured:tile[2]},hidden:false}));
+const rows=tiles.map(tile=>({href:'https://example.test'+tile[3],dataset:{tags:tile[1],featured:tile[2]},hidden:false}));
 const buttons=[...index.matchAll(/data-filter="([^"]+)"/g)].map(match=>({
   dataset:{filter:match[1]},attributes:{},
   setAttribute(key,value){this.attributes[key]=value;},
@@ -70,6 +70,13 @@ for(const button of buttons){
   const expected=rows.filter(row=>type==='All'||(type==='Featured'?row.dataset.featured==='true':row.dataset.tags.split(',').includes(type)));
   assert.equal(rows.filter(row=>!row.hidden).length,expected.length,'Filter count: '+type);
   assert.equal(button.attributes['aria-pressed'],'true');
+  const projectURL=rows.find(row=>!row.hidden).href;
+  const backLink={href:'https://example.test/projects/'};
+  runInNewContext(await readFile(path.join(root,'project-return.js'),'utf8'),{
+    URL,location:{href:projectURL},document:{querySelector:()=>backLink}
+  });
+  assert.equal(new URL(backLink.href).searchParams.get('type')||'Featured',type);
+
 }
 location.href='https://example.test/projects/?type=Featured';
 listeners.popstate();

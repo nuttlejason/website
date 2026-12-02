@@ -86,7 +86,7 @@ for(const project of projects){
   const dateLabel=escape(project.date_label||project.date?.slice(0,4)||'Undated');
   const dateHTML=project.date?`<time class="project-date" datetime="${project.date}">${dateLabel}</time>`:`<p class="project-date">${dateLabel}</p>`;
   const tagsHTML=project.tags.map(tag=>`<a href="/projects/?type=${encodeURIComponent(tag)}">${escape(tag)}</a>`).join('');
-  await writeFile(path.join(dir,'index.html'),page(project.title,`<main class="project-detail"><a class="back-link" href="/projects/">← Projects</a><article><h1>${escape(project.title)}</h1>${dateHTML}<nav class="project-tags" aria-label="Project types">${tagsHTML}</nav><div class="markdown-body">${body}</div></article></main>`));
+  await writeFile(path.join(dir,'index.html'),page(project.title,`<main class="project-detail"><a class="back-link" href="/projects/">← Projects</a><article><h1>${escape(project.title)}</h1>${dateHTML}<nav class="project-tags" aria-label="Project types">${tagsHTML}</nav><div class="markdown-body">${body}</div></article></main>`,'<script src="/project-return.js"></script>'));
 }
 const about=website.about;
 const moreLinks=website.links.map(({label,url})=>`<a href="${safeURL(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span><span class="about-more-sr"> (opens in a new tab)</span></a>`).join('');

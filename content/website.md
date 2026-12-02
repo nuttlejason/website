@@ -88,7 +88,7 @@ Store media in content/media/projects/<slug>/ and reference it as /media/project
 
 Chime Spectrum is a multisensory musical installation designed for outdoor spaces. Wind chimes and hammer-struck chimes invite visitors to make music in collaboration with nature. Dichroic discs cast shifting colors across the surrounding space, while two custom speakers amplify the bass chimes.
 
-Created in partnership with [Creative Machines](https://www.creativemachines.com/).
+I designed Chime Spectrum with Joseph O’Connell, President and Artistic Director of [Creative Machines](https://www.creativemachines.com/). I built the prototype independently and worked with the Creative Machines team on final assembly.
 
 ![Chime Spectrum](/media/projects/chime-spectrum/thumbnail.jpg)
 
@@ -116,7 +116,7 @@ Drum Nexus is a collaborative musical instrument designed around a table. Visito
 
 The instrument invites participants to experiment with swing, polyrhythms, and other rhythmic techniques not typically available on conventional drum machines. Its shared interface makes creating music a social experience.
 
-Developed in partnership with [Creative Machines](https://www.creativemachines.com/). I designed the piece, independently built the prototype, and was responsible for all of its electronics, with assistance from the team during final assembly.
+I designed Drum Nexus with Joseph O’Connell, President and Artistic Director of [Creative Machines](https://www.creativemachines.com/). I built the prototype independently, handled all of the electronics, and worked with the Creative Machines team on final assembly.
 
 ![Drum Nexus](/media/projects/drum-nexus/thumbnail.jpg)
 
@@ -148,7 +148,7 @@ Each car has its own custom circuit board that controls the tempo of its turn si
 
 *In the symphony of ticks, find navigation.*
 
-Created during a Yale CCAM fellowship in partnership with the Yale Advanced Prototyping Lab.
+I conceived, designed, and built Signal Symphony during a Yale CCAM fellowship. I designed the circuit board inside each car, and the Yale Advanced Prototyping Lab helped with fabrication.
 
 ![Signal Symphony](/media/projects/signal-symphony/thumbnail.jpg)
 
@@ -300,7 +300,7 @@ I wanted to make an instrument that looked unlike a traditional ukulele but stil
 
 The body was 3D printed in two sections and reinforced with an internal threaded rod. An undersaddle pickup allows the instrument to connect to an amplifier. Despite its unusual form, the finished instrument sounds and plays just as a baritone ukulele should.
 
-The project also includes a collaboration with Evolve Additive Solutions on the development of a metal-plated version.
+The project also included a collaboration with Evolve Additive Solutions on the development of a metal-plated version.
 
 ![Generative Design Electric Ukulele · image 1](/media/projects/generative-design-electric-ukulele/thumbnail.jpg)
 
@@ -376,9 +376,7 @@ I consider it my best self-portrait.
 
 **Medium:** Steel
 
-In high school, I decided to make a giant metal banana. I traced the sections of a banana peel, scaled them up, cut them out of steel, and welded them together. The result was disappointingly angular. I didn't want a low-poly banana; I wanted a realistic giant banana.
-
-To achieve the gentle curves of the original fruit, I built a custom furnace to heat the welded steel body so it could be inflated. The result was a 36-inch steel banana.
+It's a big metal banana.
 
 ![BMB · image 1](/media/projects/bmb/thumbnail.jpg)
 
