@@ -422,9 +422,9 @@ Featured in [Yale News](https://news.yale.edu/2024/10/02/weird-little-creations-
 | date_label | Work in progress |
 | tags | Art, Engineering, Code, Interactive, Experiment |
 | featured | false |
-| draft | true |
+| draft | false |
 | hidden | false |
-| thumbnail |  |
+| thumbnail | /media/projects/until-the-floor-is-clean/thumbnail.jpg |
 | source_order | 13 |
 | source |  |
 
@@ -435,3 +435,11 @@ Intelligence is slipping off the screen and into the objects around us. As these
 In Until the Floor Is Clean, a found Roomba is reprogrammed so that its behavior is shaped by a changing internal temperament and its encounters with its surroundings. Its movements suggest curiosity, anger, sadness, and confusion; at times, it even dances.
 
 The work asks what changes in our relationship with a machine built to serve us when it appears to have feelings of its own.
+
+![Roomba beside its wall label, with its hose looping around a gallery pedestal.](/media/projects/until-the-floor-is-clean/thumbnail.jpg)
+
+[Watch Until the Floor Is Clean](/media/projects/until-the-floor-is-clean/video-01.mp4)
+
+![The Roomba on the gallery floor beneath the CCAM Thinking exhibition sign.](/media/projects/until-the-floor-is-clean/photo-01.jpg)
+
+![The underside of the Roomba connected to a laptop during setup.](/media/projects/until-the-floor-is-clean/photo-02.jpg)
